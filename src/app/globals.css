@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@100..900&display=swap');
+
+:root {
+  /* Cute Girly Color Palette */
+  --primary-pink: #FF8DA1;
+  --primary-pink-hover: #FF6B85;
+  --secondary-pink: #FFD3DC;
+  --light-pink: #FFF0F2;
+  --cotton-candy: #FFE3E8;
+  --lavender: #E8D3FF;
+  --lavender-dark: #A772E4;
+  --white: #FFFFFF;
+  --gold: #E5A93C;
+  --gold-hover: #CD9225;
+  --text-dark: #4A3B40;
+  --text-light: #8E7A80;
+  --text-lighter: #BBAFB3;
+  --bg-gradient: linear-gradient(135deg, #FFF0F2 0%, #FFE3E8 50%, #E8D3FF 100%);
+  --card-shadow: 0 10px 30px rgba(255, 141, 161, 0.12);
+  --hover-shadow: 0 20px 40px rgba(255, 141, 161, 0.22);
+  --border-radius-sm: 12px;
+  --border-radius-md: 20px;
+  --border-radius-lg: 32px;
+  --font-family-title: 'Fredoka', sans-serif;
+  --font-family-body: 'Outfit', sans-serif;
+  --transition-speed: 0.25s;
+  --transition-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-dark);
+  font-family: var(--font-family-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-title);
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--transition-speed) ease;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--light-pink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-pink);
+  border-radius: 10px;
+  border: 2px solid var(--light-pink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-pink-hover);
+}
+
+/* Micro-animations & Keyframes */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Layout Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.grid-cols-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .grid-cols-4 {
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .grid-cols-4 {
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); /* Allow smaller items on tiny screens */
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-speed) var(--transition-ease), box-shadow var(--transition-speed) var(--transition-ease), background var(--transition-speed) var(--transition-ease);
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--hover-shadow);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Button System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition-speed) var(--transition-ease), box-shadow var(--transition-speed) var(--transition-ease), background var(--transition-speed) var(--transition-ease);
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
+  border: none;
+  font-family: var(--font-family-title);
+  font-size: 1.05rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-pink) 0%, #FF738B 100%);
+  color: var(--white);
+  box-shadow: 0 6px 20px rgba(255, 141, 161, 0.4);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 141, 161, 0.6);
+  background: linear-gradient(135deg, var(--primary-pink-hover) 0%, #FF5A75 100%);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--primary-pink);
+  border: 2px solid var(--primary-pink);
+  box-shadow: 0 4px 15px rgba(255, 141, 161, 0.1);
+}
+
+.btn-secondary:hover {
+  transform: scale(1.05) translateY(-2px);
+  background: var(--light-pink);
+  box-shadow: 0 8px 20px rgba(255, 141, 161, 0.2);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, #D89824 100%);
+  color: var(--white);
+  box-shadow: 0 6px 20px rgba(229, 169, 60, 0.3);
+}
+
+.btn-gold:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 10px 25px rgba(229, 169, 60, 0.5);
+  background: linear-gradient(135deg, var(--gold-hover) 0%, #B8801C 100%);
+}
+
+/* Badge Styling */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-pink {
+  background: var(--secondary-pink);
+  color: #B34157;
+}
+
+.badge-lavender {
+  background: var(--lavender);
+  color: var(--lavender-dark);
+}
+
+/* Sparkles overlay */
+.sparkle-container {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sparkle-star {
+  position: absolute;
+  background: radial-gradient(circle, #FFF 20%, transparent 60%);
+  width: 15px;
+  height: 15px;
+  animation: sparkle 2s infinite ease-in-out;
+}
